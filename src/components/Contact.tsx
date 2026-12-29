@@ -113,7 +113,7 @@ export function Contact() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.25} className="mt-8 hidden lg:motion-safe:block">
+            <Reveal delay={0.25} className="mt-8 motion-safe:block">
               <BlueprintDesk
                 caption={copy.deskCaption}
                 captionRight={copy.deskCaptionRight}
