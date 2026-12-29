@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f5f0e1;
+  --color-paper-deep: #e8e0d0;
+  --color-cream: #fafafa;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #3a3a3a;
+  --color-muted: #7a7a7a;
+  --color-line: #c0c0c0;
+  --color-oak: #d09a63;
+  --color-oak-light: #e0b98a;
+  --color-dark: #191715;
+  --color-dark-deep: #141311;
+  --color-accent: #c45a00;
+  --color-accent-deep: #a04000;
+  --color-accent-bright: #e87a15;
+  --color-accent-mid: #d47015;
+  --color-sage: #a8b5a0;
+  --color-draft: #3d5a4f;
+
+  /* Dark section backgrounds (alias to warm darks) */
+  --color-forest: #191715;
+  --color-night: #141311;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 36s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse 44s linear infinite;
+  --animate-spin-slow: spin 26s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Locale-specific typefaces. Overriding the font variables swaps every
+   display / sans / mono utility at once, without touching components. */
+html[lang="ru"] {
+  --font-instrument: var(--font-cormorant);
+}
+
+html[lang="ar"] {
+  --font-instrument: var(--font-arabic-serif);
+  --font-manrope: var(--font-arabic-sans);
+  --font-jetbrains: var(--font-arabic-sans);
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-accent-bright);
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Paper grain over the whole page, very subtle. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Locale typography — Arabic and Cyrillic                             */
+/* ------------------------------------------------------------------ */
+
+/* Arabic must never be letter-spaced (it breaks the joins) or sheared into
+   a synthetic italic, and its ascenders / descenders need looser leading
+   than the tight Latin display settings. */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] em,
+html[lang="ar"] i,
+html[lang="ar"] .italic {
+  font-style: normal;
+}
+
+html[lang="ar"] h1 {
+  line-height: 1.3 !important;
+}
+
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  line-height: 1.42 !important;
+}
+
+html[lang="ar"] h1 .hero-line {
+  padding-block: 0.08em 0.2em;
+  margin-block: -0.06em -0.14em;
+}
+
+html[lang="ar"] .preloader-title {
+  line-height: 1.45 !important;
+}
+
+/* Russian display face is a little lighter and narrower than the Latin one;
+   give it a touch more weight so big headlines keep their presence. */
+html[lang="ru"] h1,
+html[lang="ru"] h2 {
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Helpers                                                             */
+/* ------------------------------------------------------------------ */
+
+.draft-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 27, 29, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 27, 29, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.draft-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(241, 241, 236, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 241, 236, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Material swatch textures */
+.wood-texture {
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(
+      91deg,
+      rgba(74, 45, 18, 0) 0px,
+      rgba(74, 45, 18, 0.14) 1px,
+      rgba(255, 255, 255, 0.08) 2.5px,
+      rgba(74, 45, 18, 0) 5px,
+      rgba(74, 45, 18, 0) 13px
+    ),
+    repeating-linear-gradient(
+      89deg,
+      rgba(74, 45, 18, 0) 0px,
+      rgba(74, 45, 18, 0.08) 16px,
+      rgba(255, 255, 255, 0.06) 26px,
+      rgba(74, 45, 18, 0) 38px,
+      rgba(74, 45, 18, 0) 67px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.38' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.2 0 0 0 0 0.08 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 360px 360px;
+}
+
+.steel-texture {
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 1px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0) 3px
+    ),
+    linear-gradient(
+      112deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.45) 44%,
+      transparent 60%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23s)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 300px 300px;
+}
+
+.contact-input:focus-visible {
+  outline: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* The custom cursor and preloader only appear on fine pointers / motion-safe. */
+.custom-cursor,
+.preloader {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preloader {
+    display: flex;
+  }
+}
+
+/* Hide native cursor only when the custom cursor is active on fine pointers. */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+  html.has-custom-cursor select {
+    cursor: pointer !important;
+  }
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom accordion / modal scrollbars */
+.nice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(24, 27, 29, 0.25) transparent;
+}
+.nice-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.nice-scroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 27, 29, 0.25);
+  border-radius: 99px;
+}
+
+/* Autofill on the dark contact form */
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f1f1ec;
+  -webkit-box-shadow: 0 0 0 1000px #172722 inset;
+  caret-color: #f1f1ec;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Underline animation for text links */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link-underline:hover {
+  background-size: 0% 1px;
+}
+html[dir="rtl"] .link-underline {
+  background-position: 100% 100%;
+}
+
+/* Arrow inside a round button: turns the diagonal arrow into a horizontal
+   one on hover — clockwise in LTR, mirrored in RTL. */
+.icon-turn {
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.group:hover .icon-turn {
+  transform: rotate(45deg);
+}
+[dir="rtl"] .group:hover .icon-turn {
+  transform: rotate(-45deg);
+}
+
+/* Direction-aware hover nudge for inline arrows. */
+.nudge-x {
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+.group:hover .nudge-x {
+  transform: translateX(0.25rem);
+}
+[dir="rtl"] .group:hover .nudge-x {
+  transform: translateX(-0.25rem);
+}
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-spin-slow,
+  .animate-float,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
