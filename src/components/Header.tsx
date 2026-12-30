@@ -290,20 +290,23 @@ export function Header() {
               <span className="relative block h-3 w-5" aria-hidden="true">
                 <span
                   className={cn(
-                    "absolute left-0 top-0 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300",
-                    open && "top-[5px] rotate-45",
+                    "absolute left-0 top-1/2 -translate-y-1/2 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 origin-center",
+                    open && "rotate-45",
+                    !open && "top-0 -translate-y-0",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 top-[5px] h-[1.5px] w-5 rounded-full bg-current transition-all duration-300",
-                    open && "opacity-0",
+                    "absolute left-0 top-1/2 -translate-y-1/2 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 origin-center",
+                    open && "opacity-0 scale-0",
+                    !open && "top-1/2 -translate-y-1/2",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 top-[10px] h-[1.5px] w-5 rounded-full bg-current transition-all duration-300",
-                    open && "top-[5px] -rotate-45",
+                    "absolute left-0 top-1/2 -translate-y-1/2 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 origin-center",
+                    open && "-rotate-45",
+                    !open && "top-full -translate-y-full",
                   )}
                 />
               </span>
