@@ -61,7 +61,7 @@ export default async function HomePage({ params }: LocaleParams) {
     description: dict.meta.businessDescription,
     url: pageUrl,
     image: `${siteUrl}/og.jpg`,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/images/logo-mark.png`,
     slogan: dict.meta.slogan,
     inLanguage: language,
     address: {

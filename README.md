@@ -84,7 +84,8 @@ filled with `fillTemplate` from `src/lib/utils.ts`.
   `xhtml:link` alternates (including `x-default`) and `lastModified`.
 - **`/robots.txt`** (`src/app/robots.ts`): allows the site, disallows `/api/`,
   points to the sitemap and host.
-- **`/icon.svg`**, semantic landmarks (`header`, `nav`, `main`, `footer`),
+- **`/icon.png`** (and `apple-icon.png`, generated from the `@northworkshopcairo`
+  channel logo), semantic landmarks (`header`, `nav`, `main`, `footer`),
   one `h1` per page, a skip link, labelled controls and a localised 404 page
   (`src/app/global-not-found.tsx`).
 - **Set `NEXT_PUBLIC_SITE_URL`** (e.g. `https://northworkshop.eg`) in production.
@@ -177,7 +178,7 @@ src/
     global-not-found.tsx   localised 404
     sitemap.ts / robots.ts SEO routes
     globals.css            design tokens, base styles, textures, RTL/Arabic rules
-    icon.svg               favicon
+    icon.png / apple-icon.png  favicon + touch icon (channel emblem)
   components/
     LocaleProvider.tsx     locale, dictionary and direction context
     Preloader.tsx          first-visit counter curtain
@@ -192,7 +193,7 @@ src/
   content/                 localised copy & project data (see “Editing copy”)
   lib/                     validation, telegram, rate limit, scroll, site URL, utils
 public/
-  images/                  photos, blueprint, process visuals, favicon avatar
+  images/                  photos, blueprint, process visuals, logo-mark.png (channel emblem)
   og.jpg                   1200×630 social preview
 ```
 

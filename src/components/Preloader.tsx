@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useI18n } from "@/components/LocaleProvider";
-import { NorthMark } from "@/components/NorthMark";
+import { LogoMark } from "@/components/NorthMark";
 
 const SEEN_KEY = "nw-seen";
 const COUNT_MS = 1250;
@@ -31,8 +31,8 @@ const getSeenServerSnapshot = () => false;
 type Phase = "in" | "leaving" | "gone";
 
 /**
- * First-visit curtain: the north mark spins in, a counter runs to 100 and the
- * paper curtain lifts. Shown once per browser tab; never for reduced motion.
+ * First-visit curtain: the workshop emblem appears, a counter runs to 100 and
+ * the paper curtain lifts. Shown once per browser tab; never for reduced motion.
  */
 export function Preloader() {
   const { dict } = useI18n();
@@ -106,12 +106,7 @@ export function Preloader() {
       </div>
 
       <div className="relative flex flex-1 flex-col items-center justify-center gap-6">
-        <span
-          className="text-accent"
-          style={{ animation: "spin 7s linear infinite" }}
-        >
-          <NorthMark className="h-12 w-12" />
-        </span>
+        <LogoMark className="h-20 w-20 sm:h-24 sm:w-24" />
         <p className="preloader-title font-display text-[clamp(2.6rem,8vw,5.5rem)] leading-none tracking-[-0.02em]">
           {copy.title}
           <span className="text-accent">.</span>

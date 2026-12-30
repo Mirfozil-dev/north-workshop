@@ -1,4 +1,4 @@
-import { NorthMark } from "@/components/NorthMark";
+import { LogoMark } from "@/components/NorthMark";
 import { cn } from "@/lib/utils";
 
 /**
@@ -44,7 +44,7 @@ export function RotatingBadge({
           </textPath>
         </text>
       </svg>
-      <NorthMark className="h-7 w-7 text-cream" />
+      <LogoMark className="h-12 w-12" />
     </div>
   );
 }
